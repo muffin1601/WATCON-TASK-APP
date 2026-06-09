@@ -1,0 +1,137 @@
+/* Watcon Task Manager — design tokens
+   Japanese-minimal · monochrome (sumi ink → washi paper) · enterprise SaaS.
+   Source of truth: docs/DESIGN_TOKENS.md & docs/FRONTEND_DESIGN_SYSTEM.md.
+
+   The canonical system uses semantic tokens (--color-*). The app's existing
+   component modules also reference a set of legacy names (--navy, --bg, --r…);
+   those are aliased to the monochrome semantics at the bottom so the entire UI
+   re-skins from this one file. */
+
+:root {
+  /* ── Neutral ramp: washi paper → sumi ink ─────────────────────── */
+  --gray-0: #ffffff;
+  --gray-25: #fafaf8;
+  --gray-50: #f5f5f3;
+  --gray-100: #ececea;
+  --gray-200: #dcdcd9;
+  --gray-300: #c4c4c0;
+  --gray-400: #a3a3a0;
+  --gray-500: #808080;
+  --gray-600: #5f5f5d;
+  --gray-700: #444443;
+  --gray-800: #2a2a29;
+  --gray-900: #161615;
+  --gray-950: #0a0a0a;
+
+  /* ── Semantic: surfaces & text (light) ────────────────────────── */
+  --color-bg: var(--gray-25);
+  --color-surface: var(--gray-0);
+  --color-surface-2: var(--gray-50);
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-text: var(--gray-950);
+  --color-text-muted: var(--gray-600);
+  --color-text-subtle: var(--gray-500);
+  --color-text-inverse: var(--gray-0);
+
+  /* ── Primary action = ink ─────────────────────────────────────── */
+  --color-primary: var(--gray-950);
+  --color-primary-hover: var(--gray-800);
+  --color-on-primary: var(--gray-0);
+  --color-focus: var(--gray-950);
+  --color-overlay: rgba(10, 10, 10, 0.4);
+
+  /* ── Status: desaturated, used sparingly (fg + bg) ────────────── */
+  --color-success-fg: #2f6b4a;  --color-success-bg: #eef4f0;
+  --color-warning-fg: #8a6a2c;  --color-warning-bg: #f6f1e7;
+  --color-danger-fg:  #9b3838;  --color-danger-bg:  #f7eded;
+  --color-info-fg:    #36567a;  --color-info-bg:    #eef2f6;
+
+  /* ── Radius (minimal) ─────────────────────────────────────────── */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (subtle, rare) ───────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-md: 0 2px 8px rgba(10, 10, 10, 0.06);
+  --shadow-lg: 0 8px 24px rgba(10, 10, 10, 0.08);
+
+  /* ── Typography ───────────────────────────────────────────────── */
+  --font-display: var(--font-noto-serif), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  /* ── Layout ───────────────────────────────────────────────────── */
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+
+  /* ── Motion ───────────────────────────────────────────────────── */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Z-index ──────────────────────────────────────────────────── */
+  --z-topbar: 1100;
+  --z-modal: 1300;
+  --z-toast: 1500;
+
+  /* ════════════════════════════════════════════════════════════════
+     Legacy aliases → monochrome semantics. Existing component modules
+     reference these; mapping them here re-skins the whole app.
+     ════════════════════════════════════════════════════════════════ */
+  --bg: var(--color-bg);
+  --white: var(--color-surface);
+  --border: var(--color-border);
+  --text: var(--color-text);
+  --text2: var(--color-text-muted);
+  --text3: var(--color-text-subtle);
+
+  --navy: var(--color-primary);          /* primary action = ink */
+  --navy2: var(--gray-800);
+  --accent: var(--color-info-fg);        /* subtle info accent */
+
+  --green: var(--color-success-fg);      --green-bg: var(--color-success-bg);
+  --orange: var(--color-warning-fg);     --orange-bg: var(--color-warning-bg);
+  --red: var(--color-danger-fg);         --red-bg: var(--color-danger-bg);
+  --gold: var(--color-warning-fg);       --gold-bg: var(--color-warning-bg);
+  --blue-light: var(--color-info-bg);
+
+  --r: var(--radius-lg);
+  --r-sm: var(--radius-md);
+  --r-lg: var(--radius-lg);
+
+  --sh: var(--shadow-sm);
+  --sh-md: var(--shadow-md);
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+}
+
+/* ── Dark theme: only semantics + aliases flip ──────────────────── */
+[data-theme="dark"] {
+  --color-bg: var(--gray-950);
+  --color-surface: var(--gray-900);
+  --color-surface-2: var(--gray-800);
+  --color-border: var(--gray-800);
+  --color-border-strong: var(--gray-700);
+  --color-text: var(--gray-25);
+  --color-text-muted: var(--gray-400);
+  --color-text-subtle: var(--gray-500);
+  --color-text-inverse: var(--gray-950);
+
+  --color-primary: var(--gray-25);
+  --color-primary-hover: var(--gray-100);
+  --color-on-primary: var(--gray-950);
+  --color-focus: var(--gray-25);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --color-success-fg: #6fae87;  --color-success-bg: #16241c;
+  --color-warning-fg: #c9a44e;  --color-warning-bg: #2a2417;
+  --color-danger-fg:  #cf7373;  --color-danger-bg:  #2a1717;
+  --color-info-fg:    #7aa0c5;  --color-info-bg:    #161f29;
+
+  --navy: var(--color-primary);
+  --navy2: var(--gray-700);
+}

@@ -1,0 +1,13 @@
+.empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text3);
+}
+.icon {
+  color: var(--color-text-subtle);
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+.text {
+  font-size: 13px;
+}

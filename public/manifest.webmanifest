@@ -1,0 +1,20 @@
+{
+  "name": "Watcon Task Manager",
+  "short_name": "Watcon",
+  "description": "Enterprise task management & lightweight HR for Watcon International",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#1b2e4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

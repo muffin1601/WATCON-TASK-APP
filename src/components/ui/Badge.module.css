@@ -1,0 +1,38 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.pending {
+  background: var(--orange-bg);
+  color: var(--orange);
+}
+.progress {
+  background: var(--blue-light);
+  color: var(--accent);
+}
+.review {
+  background: var(--gold-bg);
+  color: var(--gold);
+}
+.done {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.overdue {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.cancelled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.navy {
+  background: #e0e7f0;
+  color: var(--navy);
+}

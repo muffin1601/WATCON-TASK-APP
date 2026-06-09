@@ -1,0 +1,311 @@
+// Watcon Task Manager — authoritative data model
+// PostgreSQL (Supabase) + Prisma. See docs/02-ERD.md for narrative.
+// Scope: Tasks, Meetings, Employees/Users, Departments, RBAC, Notifications, Reports.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled (PgBouncer) connection for the app
+  directUrl = env("DIRECT_URL")   // direct connection for migrations & seeding
+}
+
+// ----------------------------- Enums -----------------------------
+
+enum Role {
+  OWNER
+  ADMIN
+  DEPARTMENT_HEAD
+  MANAGER
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum TaskType {
+  EMPLOYEE_TASK
+  DEPARTMENT_TASK
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  OVERDUE
+  CANCELLED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum NotificationType {
+  TASK_ASSIGNED
+  TASK_UPDATED
+  TASK_COMPLETED
+  TASK_COMMENT
+  MEETING_INVITE
+  MEETING_REMINDER
+}
+
+// ----------------------------- Identity -----------------------------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(EMPLOYEE)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  employee       Employee?
+  permissions    UserPermission[]
+  passwordResets PasswordResetToken[]
+  activityLogs   ActivityLog[]        @relation("ActorLogs")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Permission {
+  id       String           @id @default(cuid())
+  key      String           @unique // e.g. CREATE_TASKS
+  label    String
+  category String           @default("General")
+  users    UserPermission[]
+}
+
+model UserPermission {
+  id           String     @id @default(cuid())
+  userId       String
+  permissionId String
+  allow        Boolean    @default(true) // override role default
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, permissionId])
+  @@index([userId])
+}
+
+// ----------------------------- Org -----------------------------
+
+model Designation {
+  id        String     @id @default(cuid())
+  title     String     @unique // Owner, CEO, Manager, custom…
+  isCustom  Boolean    @default(false)
+  employees Employee[]
+}
+
+model Department {
+  id          String               @id @default(cuid())
+  name        String               @unique
+  description String?
+  createdAt   DateTime             @default(now())
+
+  employees EmployeeDepartment[]
+  tasks     Task[]
+  meetings  MeetingDepartment[]
+}
+
+model Employee {
+  id            String         @id @default(cuid())
+  employeeCode  String         @unique // human-facing Employee ID
+  userId        String         @unique
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  phone         String?
+  designationId String?
+  designation   Designation?   @relation(fields: [designationId], references: [id])
+  joiningDate   DateTime?
+  status        EmployeeStatus @default(ACTIVE)
+  profilePhoto  String?
+
+  departments     EmployeeDepartment[]
+  assignedTasks   TaskAssignee[]
+  createdTasks    Task[]               @relation("TaskAssignedBy")
+  comments        TaskComment[]
+  notifications   Notification[]
+  createdMeetings Meeting[]            @relation("MeetingCreator")
+  meetingParts    MeetingParticipant[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmployeeDepartment {
+  employeeId   String
+  departmentId String
+  isHead       Boolean    @default(false)
+  employee     Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@id([employeeId, departmentId])
+  @@index([departmentId])
+}
+
+// ----------------------------- Tasks -----------------------------
+
+model Task {
+  id             String      @id @default(cuid())
+  title          String
+  description    String?
+  type           TaskType    @default(EMPLOYEE_TASK)
+  priority       Priority    @default(MEDIUM)
+  status         TaskStatus  @default(PENDING)
+  startDate      DateTime?
+  dueDate        DateTime?
+  completionDate DateTime?
+
+  assignedById String
+  assignedBy   Employee    @relation("TaskAssignedBy", fields: [assignedById], references: [id])
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+
+  assignees   TaskAssignee[]
+  comments    TaskComment[]
+  attachments TaskAttachment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([departmentId])
+  @@index([assignedById])
+}
+
+model TaskAssignee {
+  taskId     String
+  employeeId String
+  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@id([taskId, employeeId])
+  @@index([employeeId])
+}
+
+model TaskComment {
+  id        String   @id @default(cuid())
+  taskId    String
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  author    Employee @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+}
+
+model TaskAttachment {
+  id        String   @id @default(cuid())
+  taskId    String
+  fileName  String
+  url       String
+  mimeType  String?
+  sizeBytes Int?
+  createdAt DateTime @default(now())
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId])
+}
+
+// ----------------------------- Meetings -----------------------------
+
+model Meeting {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  date        DateTime // calendar date (00:00 UTC)
+  time        String   // "HH:mm"
+  location    String?
+  createdById String
+  createdBy   Employee @relation("MeetingCreator", fields: [createdById], references: [id])
+
+  participants MeetingParticipant[]
+  departments  MeetingDepartment[]
+  files        MeetingFile[]
+
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
+model MeetingParticipant {
+  meetingId    String
+  employeeId   String
+  reminderMins Int      @default(60)
+  meeting      Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  employee     Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@id([meetingId, employeeId])
+  @@index([employeeId])
+}
+
+model MeetingDepartment {
+  meetingId    String
+  departmentId String
+  meeting      Meeting    @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+
+  @@id([meetingId, departmentId])
+}
+
+model MeetingFile {
+  id        String   @id @default(cuid())
+  meetingId String
+  fileName  String
+  url       String
+  createdAt DateTime @default(now())
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@index([meetingId])
+}
+
+// ----------------------------- Notifications -----------------------------
+
+model Notification {
+  id         String           @id @default(cuid())
+  employeeId String
+  employee   Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  type       NotificationType
+  title      String
+  body       String?
+  link       String?
+  isRead     Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+
+  @@index([employeeId, isRead])
+}
+
+// ----------------------------- Audit -----------------------------
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actor      User     @relation("ActorLogs", fields: [actorId], references: [id], onDelete: Cascade)
+  action     String   // CREATE | UPDATE | DELETE | STATUS_CHANGE …
+  entityType String   // Task | Meeting | Employee | Department …
+  entityId   String
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+}

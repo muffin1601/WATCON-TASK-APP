@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Watcon International — HR</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@500&display=swap');
+:root{
+  --bg:#f7f7f5;--white:#fff;--border:#e8e6e1;
+  --text:#18181a;--text2:#6b6866;--text3:#a8a5a0;
+  --navy:#1b2e4b;--navy2:#243d63;--accent:#2563eb;
+  --green:#16803c;--green-bg:#f0faf4;
+  --orange:#c2580a;--orange-bg:#fff4ec;
+  --red:#b91c1c;--red-bg:#fff0f0;
+  --gold:#a16207;--gold-bg:#fefce8;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --teal:#0e7490;--teal-bg:#ecfeff;
+  --r:10px;--r-sm:7px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.04);
+  --sh-md:0 4px 24px rgba(0,0,0,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+button,select,input,textarea{font-family:'Outfit',sans-serif}
+.hidden{display:none!important}
+
+/* ─ LOGIN ─ */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 60% 0%,#dbeafe,transparent 55%),var(--bg)}
+.login-box{background:var(--white);border-radius:18px;padding:42px 34px 34px;width:100%;max-width:360px;border:1px solid var(--border);box-shadow:var(--sh-md)}
+.app-name{font-family:'Playfair Display',serif;font-size:25px;color:var(--navy);margin-bottom:2px}
+.app-tagline{font-size:10px;color:var(--text3);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:30px}
+.lbl{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.inp{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:border-color .18s,background .18s}
+.inp:focus{border-color:var(--accent);background:#fff}
+.inp-wrap{margin-bottom:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:600;cursor:pointer;border:none;transition:opacity .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{opacity:.88}
+.btn-full{width:100%;padding:12px}
+.btn-ghost{background:transparent;color:var(--text2);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-danger{background:var(--red-bg);color:var(--red);border:1px solid #fca5a5}
+.btn-success{background:var(--green-bg);color:var(--green);border:1px solid #86efac}
+.btn-gold{background:var(--gold-bg);color:var(--gold);border:1px solid #fcd34d}
+.btn-purple{background:var(--purple-bg);color:var(--purple);border:1px solid #c4b5fd}
+.btn-blue{background:#eff6ff;color:var(--accent);border:1px solid #bfdbfe}
+.btn-teal{background:var(--teal-bg);color:var(--teal);border:1px solid #99f6e4}
+.btn-sm{padding:5px 11px;font-size:11px;font-weight:600}
+.btn-xs{padding:3px 8px;font-size:10px;font-weight:700}
+.login-err{color:var(--red);font-size:12px;margin-top:8px;min-height:16px;text-align:center}
+.login-hint{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center;line-height:1.9}
+
+/* ─ APP SHELL ─ */
+#app{display:none;min-height:100vh;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:300;background:var(--white);border-bottom:1px solid var(--border);height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.topbar-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.user-pill{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 11px 3px 4px;cursor:pointer}
+.user-pill-name{font-size:12px;font-weight:500}
+.layout{display:flex;flex:1;overflow:hidden;height:calc(100vh - 52px)}
+.sidebar{width:210px;flex-shrink:0;background:var(--white);border-right:1px solid var(--border);padding:10px 8px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+.nav-section{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);padding:10px 10px 4px;margin-top:2px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;font-size:12.5px;font-weight:500;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:background .15s,color .15s}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--navy);color:#fff}
+.nav-icon{font-size:14px;width:18px;text-align:center}
+.nav-badge{margin-left:auto;background:#e11d48;color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:1px 5px;min-width:15px;text-align:center}
+.content{flex:1;overflow-y:auto;padding:22px 20px 60px}
+
+/* ─ PAGE ─ */
+.page-head{margin-bottom:18px}
+.page-title{font-family:'Playfair Display',serif;font-size:21px;color:var(--navy);margin-bottom:2px}
+.page-sub{font-size:12px;color:var(--text3)}
+.section-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;margin-top:20px}
+
+/* ─ CARDS ─ */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px}
+.card-header{padding:12px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3)}
+.card-body{padding:15px}
+
+/* ─ STATS ─ */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:26px;line-height:1}
+.stat-l{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-top:3px;font-weight:600}
+
+/* ─ LIST ─ */
+.list-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.list-row:last-child{border-bottom:none}
+.list-info{flex:1;min-width:0}
+.list-name{font-size:13px;font-weight:500}
+.list-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.icon-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;flex-shrink:0;transition:all .15s}
+.icon-btn:hover{border-color:var(--red);background:var(--red-bg)}
+.icon-btn.edit:hover{border-color:var(--accent);background:#eff6ff}
+
+/* ─ BADGES ─ */
+.badge{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.b-pending{background:var(--orange-bg);color:var(--orange)}
+.b-approved{background:var(--green-bg);color:var(--green)}
+.b-rejected{background:var(--red-bg);color:var(--red)}
+.b-present{background:var(--green-bg);color:var(--green)}
+.b-absent{background:var(--red-bg);color:var(--red)}
+.b-partial{background:var(--orange-bg);color:var(--orange)}
+.b-navy{background:#e0e7f0;color:var(--navy)}
+.desig-chip{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;background:var(--purple-bg);color:var(--purple)}
+.dept-chip{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;background:var(--gold-bg);color:var(--gold)}
+
+/* ─ FORM ─ */
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.form-section-title{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.form-grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.sel{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:13px;color:var(--text);background:var(--bg);outline:none;cursor:pointer;-webkit-appearance:none;transition:border-color .18s}
+.sel:focus{border-color:var(--accent)}
+.textarea{min-height:60px;resize:vertical;padding:9px 11px}
+.inp-sm{padding:8px 10px;font-size:13px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}
+.check-item{display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;padding:6px 9px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg);transition:all .15s;user-select:none}
+.check-item:hover{border-color:var(--navy)}
+.check-item input{width:13px;height:13px;accent-color:var(--navy);cursor:pointer;flex-shrink:0}
+.check-item.checked{border-color:var(--navy);background:#eff6ff;color:var(--navy);font-weight:500}
+.toggle-wrap{display:flex;align-items:center;gap:8px}
+.toggle{position:relative;width:34px;height:19px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#d1d5db;border-radius:10px;cursor:pointer;transition:background .2s}
+.toggle-slider::before{content:'';position:absolute;left:3px;top:2.5px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked+.toggle-slider{background:var(--green)}
+.toggle input:checked+.toggle-slider::before{transform:translateX(15px)}
+.toggle-label{font-size:12px;color:var(--text2)}
+
+/* ─ MODAL ─ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:600;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);border-radius:14px;padding:22px 18px 18px;width:100%;max-width:480px;box-shadow:var(--sh-md);max-height:94vh;overflow-y:auto}
+.modal-title{font-size:15px;font-weight:600;margin-bottom:14px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+
+/* ─ CAMERA ─ */
+.camera-wrap{border-radius:var(--r);overflow:hidden;background:#0a0c0f;position:relative;margin-bottom:10px}
+.camera-wrap video,.camera-wrap canvas{width:100%;display:block}
+.camera-wrap canvas{display:none}
+.cam-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff;font-size:13px;opacity:.8;pointer-events:none}
+.capture-ring{width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:24px}
+.att-clock{font-family:'Playfair Display',serif;font-size:42px;color:var(--navy);text-align:center;letter-spacing:1px;margin:8px 0 2px}
+.att-date-lbl{font-size:12px;color:var(--text3);text-align:center;margin-bottom:16px}
+.geo-strip{background:var(--navy);color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;display:inline-flex;align-items:center;gap:5px;margin:0 auto 10px;display:flex;width:fit-content}
+.att-thumb{width:56px;height:42px;border-radius:6px;object-fit:cover;border:2px solid var(--border);flex-shrink:0}
+
+/* ─ SALARY SLIP ─ */
+.slip-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r) var(--r) 0 0;padding:20px;margin:-15px -15px 16px}
+.slip-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.slip-row:last-child{border-bottom:none}
+.slip-row.bold{font-weight:700;font-size:14px}
+.slip-row.total{background:var(--navy);color:#fff;padding:10px 12px;border-radius:6px;margin-top:8px;font-weight:700}
+.slip-section{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:14px 0 6px}
+
+/* ─ PERMISSION TABLE ─ */
+.perm-table{width:100%;border-collapse:collapse}
+.perm-table th{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 10px;border-bottom:2px solid var(--border);text-align:left}
+.perm-table td{padding:9px 10px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.perm-table tr:last-child td{border-bottom:none}
+.perm-check{width:16px;height:16px;accent-color:var(--navy);cursor:pointer}
+
+/* ─ EMPTY ─ */
+.empty{padding:40px 20px;text-align:center;color:var(--text3)}
+.empty-icon{font-size:32px;opacity:.4;margin-bottom:8px}
+.empty-txt{font-size:13px}
+
+/* ─ FILTER ROW ─ */
+.filter-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.chip{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:var(--white);cursor:pointer;color:var(--text2);transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:var(--navy);color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ─ TOAST ─ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--text);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;opacity:0;transition:all .25s;z-index:9999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─ MOBILE ─ */
+@media(max-width:640px){
+  .sidebar{display:none}
+  .content{padding:14px 12px 90px}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom)}
+  .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 2px;cursor:pointer;font-size:8px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--text3);border:none;background:none}
+  .bnav-item.active{color:var(--navy)}
+  .bnav-icon{font-size:18px;margin-bottom:2px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid-3,.form-grid-4{grid-template-columns:1fr 1fr}
+  .check-grid{grid-template-columns:1fr}
+}
+@media(min-width:641px){.bottom-nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <div class="app-name">Watcon International</div>
+    <div class="app-tagline">HR & Operations</div>
+    <div class="inp-wrap"><div class="lbl">Username</div><input class="inp" id="lu" placeholder="Username" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="inp-wrap"><div class="lbl">Password</div><input class="inp" id="lp" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="lerr"></div>
+    <div class="login-hint">Admin: <strong>admin</strong> / <strong>admin123</strong></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-name">Watcon International</div>
+    <div class="user-pill" onclick="doLogout()" title="Logout">
+      <div class="avatar" id="top-av">A</div>
+      <div class="user-pill-name" id="top-uname">Admin</div>
+    </div>
+  </div>
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <div class="content" id="content"></div>
+  </div>
+  <div class="bottom-nav" id="bottom-nav"></div>
+</div>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STORAGE
+// ═══════════════════════════════════════════════════════
+const LS = {
+  get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+};
+
+// ═══════════════════════════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════════════════════════
+const DESIGNATIONS_DEFAULT = ['CEO','CFO','COO','Owner','Manager','Engineer','Supervisor','Accountant','Sales Executive','Site Supervisor'];
+const PERM_KEYS = ['view_all_tasks','approve_claims','approve_loans','view_salary','prepare_salary','manage_employees','manage_departments','admin_panel'];
+const PERM_LABELS = {'view_all_tasks':'View All Tasks','approve_claims':'Approve Claims','approve_loans':'Approve Loans','view_salary':'View Salary Slips','prepare_salary':'Prepare Salary','manage_employees':'Manage Employees','manage_departments':'Manage Departments','admin_panel':'Admin Panel'};
+
+function initData(){
+  if(!LS.get('wc_init',false)){
+    LS.set('wc_employees',[{id:'admin',name:'Admin',username:'admin',password:'admin123',depts:[],designation:'Owner',role:'admin',deptVisible:true,salary:0,workStart:'09:00',workEnd:'18:00',toleranceMins:15,otRate:0,paidLeaves:12}]);
+    LS.set('wc_departments',[]);
+    LS.set('wc_tasks',[]);
+    LS.set('wc_meetings',[]);
+    LS.set('wc_attendance',[]);
+    LS.set('wc_claims',[]);
+    LS.set('wc_loans',[]);
+    LS.set('wc_salaryslips',[]);
+    LS.set('wc_permissions',{
+      'Owner':{view_all_tasks:true,approve_claims:true,approve_loans:true,view_salary:true,prepare_salary:true,manage_employees:true,manage_departments:true,admin_panel:true},
+      'CEO':{view_all_tasks:true,approve_claims:true,approve_loans:true,view_salary:true,prepare_salary:true,manage_employees:false,manage_departments:false,admin_panel:false},
+      'CFO':{view_all_tasks:false,approve_claims:true,approve_loans:true,view_salary:true,prepare_salary:true,manage_employees:false,manage_departments:false,admin_panel:false},
+      'COO':{view_all_tasks:true,approve_claims:true,approve_loans:false,view_salary:false,prepare_salary:false,manage_employees:false,manage_departments:false,admin_panel:false},
+    });
+    LS.set('wc_init',true);
+  }
+}
+initData();
+
+let employees   = LS.get('wc_employees',[]);
+let departments = LS.get('wc_departments',[]);
+let tasks       = LS.get('wc_tasks',[]);
+let attendance  = LS.get('wc_attendance',[]);
+let claims      = LS.get('wc_claims',[]);
+let loans       = LS.get('wc_loans',[]);
+let salarySlips = LS.get('wc_salaryslips',[]);
+let permissions = LS.get('wc_permissions',{});
+
+function saveAll(){
+  LS.set('wc_employees',employees);
+  LS.set('wc_departments',departments);
+  LS.set('wc_tasks',tasks);
+  LS.set('wc_attendance',attendance);
+  LS.set('wc_claims',claims);
+  LS.set('wc_loans',loans);
+  LS.set('wc_salaryslips',salarySlips);
+  LS.set('wc_permissions',permissions);
+}
+
+// ═══════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════
+let CU = null;
+const isAdmin = ()=> CU?.role==='admin';
+const isOwner = ()=> CU?.designation==='Owner';
+const hasPerm = (k)=> {
+  if(isAdmin()||isOwner()) return true;
+  const dp = permissions[CU?.designation]||{};
+  return !!dp[k];
+};
+
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  const emp=employees.find(e=>e.username===u&&e.password===p);
+  if(!emp){document.getElementById('lerr').textContent='Invalid credentials.';return;}
+  CU=emp;
+  document.getElementById('login').style.display='none';
+  const app=document.getElementById('app');app.style.cssText='display:flex;flex-direction:column';
+  document.getElementById('top-av').textContent=emp.name[0].toUpperCase();
+  document.getElementById('top-uname').textContent=emp.name.split(' ')[0];
+  // Auto-generate salary slips on 1st of month
+  autoGenerateSlips();
+  renderNav(); showPage('home');
+}
+function doLogout(){
+  CU=null;
+  document.getElementById('login').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('lu').value='';document.getElementById('lp').value='';
+  document.getElementById('lerr').textContent='';
+  stopCamera();
+}
+
+// ═══════════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════════
+let curPage='home';
+
+function buildNavItems(){
+  const items = [
+    {sec:'Main'},
+    {id:'home',icon:'🏠',label:'Home'},
+    {id:'attendance',icon:'📍',label:'My Attendance'},
+    {id:'claims',icon:'🧾',label:'My Claims'},
+    {id:'loans',icon:'💰',label:'Loan Request'},
+    {id:'tasks',icon:'✅',label:'Tasks',badge:myPendingTasks()},
+  ];
+  if(hasPerm('view_all_tasks')||isAdmin()){
+    items.push({sec:'Management'});
+    items.push({id:'all_tasks',icon:'📋',label:'All Tasks'});
+    items.push({id:'all_attendance',icon:'🗓',label:'Attendance Log'});
+  }
+  if(hasPerm('approve_claims')){
+    const pc=claims.filter(c=>c.status==='pending').length;
+    items.push({id:'approve_claims',icon:'✔️',label:'Approve Claims',badge:pc||0});
+  }
+  if(hasPerm('approve_loans')){
+    const pl=loans.filter(l=>l.status==='pending').length;
+    items.push({id:'approve_loans',icon:'🏦',label:'Approve Loans',badge:pl||0});
+  }
+  if(hasPerm('view_salary')){
+    items.push({id:'salary',icon:'📊',label:'Salary Slips'});
+  }
+  if(isAdmin()||hasPerm('manage_employees')){
+    items.push({sec:'Admin'});
+    items.push({id:'employees',icon:'👤',label:'Employees'});
+    items.push({id:'departments',icon:'🏢',label:'Departments'});
+  }
+  if(isAdmin()||hasPerm('admin_panel')){
+    items.push({id:'permissions',icon:'🔐',label:'Permissions'});
+  }
+  return items;
+}
+
+function myPendingTasks(){
+  if(!CU) return 0;
+  return tasks.filter(t=>t.assigneeId===CU.id&&t.status!=='done').length;
+}
+
+function renderNav(){
+  const items=buildNavItems();
+  let sHtml='',bItems=[];
+  items.forEach(it=>{
+    if(it.sec){sHtml+=`<div class="nav-section">${it.sec}</div>`;return;}
+    sHtml+=`<button class="nav-item ${it.id===curPage?'active':''}" onclick="showPage('${it.id}')">
+      <span class="nav-icon">${it.icon}</span>${it.label}
+      ${it.badge?`<span class="nav-badge">${it.badge}</span>`:''}
+    </button>`;
+    if(bItems.length<5) bItems.push(it);
+  });
+  document.getElementById('sidebar').innerHTML=sHtml;
+  document.getElementById('bottom-nav').innerHTML=bItems.map(it=>`
+    <button class="bnav-item ${it.id===curPage?'active':''}" onclick="showPage('${it.id}')">
+      <div class="bnav-icon">${it.icon}</div>${it.label}
+    </button>`).join('');
+}
+
+function showPage(p){
+  curPage=p; stopCamera(); renderNav();
+  const c=document.getElementById('content');
+  const pages={
+    home:pageHome, attendance:pageAttendance, claims:pageMyClaims,
+    loans:pageMyLoans, tasks:pageMyTasks, all_tasks:pageAllTasks,
+    all_attendance:pageAllAttendance, approve_claims:pageApproveClaims,
+    approve_loans:pageApproveLoans, salary:pageSalary,
+    employees:pageEmployees, departments:pageDepartments, permissions:pagePermissions
+  };
+  c.innerHTML = pages[p] ? pages[p]() : '<div class="empty"><div class="empty-icon">🚧</div><div class="empty-txt">Page not found</div></div>';
+  if(p==='attendance') initAttendancePage();
+}
+
+// ═══════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════
+function pageHome(){
+  const h=new Date().getHours();
+  const greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const tdStr=todayStr();
+  const myAtt=attendance.find(a=>a.empId===CU.id&&a.date===tdStr);
+  const pendClaims=claims.filter(c=>c.empId===CU.id&&c.status==='pending').length;
+  const pendLoans=loans.filter(l=>l.empId===CU.id&&l.status==='pending').length;
+  const myTasks=tasks.filter(t=>t.assigneeId===CU.id&&t.status!=='done').length;
+
+  return `
+    <div class="page-head">
+      <div class="page-title">${greet}, ${CU.name.split(' ')[0]}</div>
+      <div class="page-sub">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+    </div>
+
+    <!-- Attendance quick status -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-header"><span class="card-title">Today's Attendance</span>
+        <button class="btn btn-blue btn-sm" onclick="showPage('attendance')">Mark Attendance →</button>
+      </div>
+      <div class="card-body" style="display:flex;gap:16px;flex-wrap:wrap">
+        ${myAtt ? `
+          <div><div class="lbl">Check In</div><div style="font-size:16px;font-weight:600;color:var(--green)">${myAtt.inTime||'—'}</div></div>
+          <div><div class="lbl">Check Out</div><div style="font-size:16px;font-weight:600;color:${myAtt.outTime?'var(--navy)':'var(--text3)'}">${myAtt.outTime||'Not yet'}</div></div>
+          <div><div class="lbl">Status</div><span class="badge ${myAtt.outTime?'b-approved':'b-pending'}">${myAtt.outTime?'Complete':'Checked In'}</span></div>
+        ` : `<div style="color:var(--text3);font-size:13px">You haven't marked attendance today yet.</div>`}
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" style="color:var(--orange)">${myTasks}</div><div class="stat-l">My Tasks</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--teal,#0e7490)">${pendClaims}</div><div class="stat-l">Pending Claims</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--purple)">${pendLoans}</div><div class="stat-l">Loan Requests</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--green)">${CU.paidLeaves||0}</div><div class="stat-l">Paid Leaves</div></div>
+    </div>
+
+    ${isAdmin()||hasPerm('view_all_tasks')?`
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" style="color:var(--navy)">${employees.filter(e=>e.role!=='admin').length}</div><div class="stat-l">Employees</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--orange)">${tasks.filter(t=>t.status!=='done').length}</div><div class="stat-l">Open Tasks</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--red)">${claims.filter(c=>c.status==='pending').length}</div><div class="stat-l">Claims Pending</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--purple)">${loans.filter(l=>l.status==='pending').length}</div><div class="stat-l">Loans Pending</div></div>
+    </div>`:``}
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">My Designation & Details</span></div>
+      <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><div class="lbl">Designation</div><span class="desig-chip" style="font-size:12px;padding:3px 10px">${CU.designation||'—'}</span></div>
+        <div><div class="lbl">Monthly CTC</div><div style="font-weight:600">₹${fmtNum(CU.salary||0)}</div></div>
+        <div><div class="lbl">Work Hours</div><div style="font-size:13px">${CU.workStart||'—'} → ${CU.workEnd||'—'}</div></div>
+        <div><div class="lbl">Tolerance</div><div style="font-size:13px">${CU.toleranceMins||0} min</div></div>
+        <div><div class="lbl">Overtime Rate</div><div style="font-size:13px">₹${CU.otRate||0}/min</div></div>
+        <div><div class="lbl">Paid Leaves/Year</div><div style="font-size:13px">${CU.paidLeaves||0} days</div></div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// ATTENDANCE
+// ═══════════════════════════════════════════════════════
+let videoStream=null, capturedPhoto=null, capturedPhotoOut=null, geoLocation=null;
+let attendanceMode='in'; // 'in' or 'out'
+
+function pageAttendance(){
+  const tdStr=todayStr();
+  const myAtt=attendance.find(a=>a.empId===CU.id&&a.date===tdStr);
+  const hasIn=myAtt&&myAtt.inTime;
+  const hasOut=myAtt&&myAtt.outTime;
+
+  return `
+    <div class="page-head"><div class="page-title">Attendance</div><div class="page-sub">Mark your daily in & out time with live photo</div></div>
+
+    <div class="att-clock" id="att-clock"></div>
+    <div class="att-date-lbl">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+
+    ${hasIn&&hasOut ? `
+      <div class="card"><div class="card-body" style="text-align:center">
+        <div style="font-size:32px;margin-bottom:8px">✅</div>
+        <div style="font-weight:600;font-size:15px;margin-bottom:4px">Attendance complete for today</div>
+        <div style="font-size:13px;color:var(--text3)">In: <strong>${myAtt.inTime}</strong> &nbsp;|&nbsp; Out: <strong>${myAtt.outTime}</strong></div>
+        ${myAtt.inPhoto?`<img src="${myAtt.inPhoto}" class="att-thumb" style="margin:10px auto 0;display:block;width:80px;height:60px" title="Check-in photo">`:``}
+      </div></div>
+    ` : `
+      <div class="form-card">
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          ${!hasIn?`<button class="btn btn-success btn-sm ${attendanceMode==='in'?'':'btn-ghost'}" id="btn-mode-in" onclick="setAttMode('in')">📥 Check In</button>`:`<div class="badge b-approved" style="padding:6px 12px">✓ Checked In ${myAtt.inTime}</div>`}
+          ${hasIn&&!hasOut?`<button class="btn btn-gold btn-sm ${attendanceMode==='out'?'':'btn-ghost'}" id="btn-mode-out" onclick="setAttMode('out')">📤 Check Out</button>`:''}
+        </div>
+
+        <div id="geo-strip-wrap"></div>
+
+        <div class="camera-wrap" id="camera-wrap" style="max-height:300px">
+          <video id="cam-video" autoplay playsinline muted style="width:100%;max-height:280px;object-fit:cover"></video>
+          <canvas id="cam-canvas"></canvas>
+          <div class="cam-overlay" id="cam-overlay">
+            <div class="capture-ring">📷</div>
+            <div>Starting camera…</div>
+          </div>
+        </div>
+
+        <div id="preview-area"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="btn-capture" onclick="capturePhoto()" style="display:none">📸 Take Photo</button>
+          <button class="btn btn-ghost btn-sm" id="btn-retake" onclick="retakePhoto()" style="display:none">↩ Retake</button>
+          <button class="btn ${attendanceMode==='in'?'btn-success':'btn-gold'} btn-sm" id="btn-submit-att" onclick="submitAttendance()" style="display:none">
+            ${attendanceMode==='in'?'✓ Confirm Check In':'✓ Confirm Check Out'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Previous attendance this month -->
+      ${myAttThisMonth()}
+    `}`;
+}
+
+function myAttThisMonth(){
+  const now=new Date(); const year=now.getFullYear(); const month=now.getMonth()+1;
+  const myRecs=attendance.filter(a=>a.empId===CU.id&&a.date.startsWith(`${year}-${String(month).padStart(2,'0')}`))
+    .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  if(!myRecs.length) return '';
+  return `<div class="section-label">This Month</div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${myRecs.map(a=>`<div class="list-row">
+        <div class="list-info">
+          <div class="list-name">${fmtDate(a.date)}</div>
+          <div class="list-sub">In: ${a.inTime||'—'} &nbsp;·&nbsp; Out: ${a.outTime||'—'}${a.lateBy?` &nbsp;·&nbsp; Late by ${a.lateBy}m`:''}</div>
+        </div>
+        ${a.inPhoto?`<img src="${a.inPhoto}" class="att-thumb">`:``}
+        <span class="badge ${a.outTime?'b-approved':a.inTime?'b-pending':'b-absent'}">${a.outTime?'Complete':a.inTime?'Incomplete':'Absent'}</span>
+      </div>`).join('')}
+    </div></div>`;
+}
+
+function initAttendancePage(){
+  // start clock
+  updateClock();
+  setInterval(updateClock,1000);
+  // get geo
+  getGeo();
+  // start camera
+  startCamera();
+  // set mode
+  const tdStr=todayStr();
+  const myAtt=attendance.find(a=>a.empId===CU.id&&a.date===tdStr);
+  attendanceMode = (myAtt&&myAtt.inTime&&!myAtt.outTime) ? 'out' : 'in';
+}
+
+function updateClock(){
+  const el=document.getElementById('att-clock');
+  if(el) el.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+function setAttMode(m){
+  attendanceMode=m;
+  document.getElementById('btn-mode-in')?.classList.toggle('btn-ghost',m!=='in');
+  document.getElementById('btn-mode-out')?.classList.toggle('btn-ghost',m!=='out');
+}
+
+function getGeo(){
+  const strip=document.getElementById('geo-strip-wrap');
+  if(!strip) return;
+  if(!navigator.geolocation){strip.innerHTML='<div style="font-size:12px;color:var(--text3);margin-bottom:8px">📍 Location not available</div>';return;}
+  strip.innerHTML='<div style="font-size:12px;color:var(--text3);margin-bottom:8px">📍 Getting location…</div>';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    geoLocation={lat:pos.coords.latitude.toFixed(5),lng:pos.coords.longitude.toFixed(5),acc:Math.round(pos.coords.accuracy)};
+    strip.innerHTML=`<div class="geo-strip" style="margin-bottom:10px">📍 ${geoLocation.lat}, ${geoLocation.lng} (±${geoLocation.acc}m)</div>`;
+  },err=>{
+    strip.innerHTML=`<div style="font-size:12px;color:var(--orange);margin-bottom:8px">📍 Location denied — attendance will be marked without GPS</div>`;
+  },{timeout:8000});
+}
+
+async function startCamera(){
+  const video=document.getElementById('cam-video');
+  const overlay=document.getElementById('cam-overlay');
+  const capBtn=document.getElementById('btn-capture');
+  if(!video) return;
+  try{
+    // Force rear camera on mobile, front on desktop
+    videoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
+    video.srcObject=videoStream;
+    video.onloadedmetadata=()=>{
+      if(overlay) overlay.style.display='none';
+      if(capBtn) capBtn.style.display='inline-flex';
+    };
+  }catch(e){
+    if(overlay) overlay.innerHTML='<div>📷 Camera access denied.<br>Please allow camera access.</div>';
+  }
+}
+
+function capturePhoto(){
+  const video=document.getElementById('cam-video');
+  const canvas=document.getElementById('cam-canvas');
+  const preview=document.getElementById('preview-area');
+  const capBtn=document.getElementById('btn-capture');
+  const retakeBtn=document.getElementById('btn-retake');
+  const submitBtn=document.getElementById('btn-submit-att');
+  if(!video||!canvas) return;
+  canvas.width=video.videoWidth||320;
+  canvas.height=video.videoHeight||240;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(video,0,0);
+  // Compress to keep size small
+  const photoData=canvas.toDataURL('image/jpeg',0.5);
+  if(attendanceMode==='in') capturedPhoto=photoData;
+  else capturedPhotoOut=photoData;
+  // Show preview
+  if(preview) preview.innerHTML=`<img src="${photoData}" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px;border:2px solid var(--green)">
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Live photo captured ✓ — taken at ${new Date().toLocaleTimeString()}</div>`;
+  if(capBtn) capBtn.style.display='none';
+  if(retakeBtn) retakeBtn.style.display='inline-flex';
+  if(submitBtn) submitBtn.style.display='inline-flex';
+}
+
+function retakePhoto(){
+  capturedPhoto=null; capturedPhotoOut=null;
+  document.getElementById('preview-area').innerHTML='';
+  document.getElementById('btn-capture').style.display='inline-flex';
+  document.getElementById('btn-retake').style.display='none';
+  document.getElementById('btn-submit-att').style.display='none';
+}
+
+function submitAttendance(){
+  const photo = attendanceMode==='in' ? capturedPhoto : capturedPhotoOut;
+  if(!photo){toast('Please take a photo first');return;}
+  const now=new Date();
+  const timeStr=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  const tdStr=todayStr();
+  let rec=attendance.find(a=>a.empId===CU.id&&a.date===tdStr);
+  if(attendanceMode==='in'){
+    if(rec){toast('Already checked in today');return;}
+    // Calculate late by
+    const scheduled=CU.workStart||'09:00';
+    const lateBy=calcLate(timeStr,scheduled,CU.toleranceMins||0);
+    rec={id:'att'+Date.now(),empId:CU.id,date:tdStr,inTime:timeStr,inPhoto:photo,geo:geoLocation,lateBy:lateBy>0?lateBy:0,outTime:null,outPhoto:null,overtime:0};
+    attendance.push(rec);
+    saveAll(); toast('Check-in recorded ✓'); showPage('attendance');
+  } else {
+    if(!rec){toast('Please check in first');return;}
+    if(rec.outTime){toast('Already checked out today');return;}
+    rec.outTime=timeStr; rec.outPhoto=photo;
+    // Overtime calc
+    const scheduled=CU.workEnd||'18:00';
+    rec.overtime=calcOvertime(timeStr,scheduled);
+    saveAll(); toast('Check-out recorded ✓'); showPage('attendance');
+  }
+}
+
+function calcLate(actual,scheduled,tolerance){
+  const [ah,am]=actual.split(':').map(Number);
+  const [sh,sm]=scheduled.split(':').map(Number);
+  const diff=(ah*60+am)-(sh*60+sm);
+  return diff>tolerance?diff-tolerance:0;
+}
+function calcOvertime(actual,scheduled){
+  const [ah,am]=actual.split(':').map(Number);
+  const [sh,sm]=scheduled.split(':').map(Number);
+  const diff=(ah*60+am)-(sh*60+sm);
+  return diff>0?diff:0;
+}
+
+function stopCamera(){
+  if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null;}
+}
+
+// ═══════════════════════════════════════════════════════
+// CLAIMS
+// ═══════════════════════════════════════════════════════
+function pageMyClaims(){
+  const myClaims=claims.filter(c=>c.empId===CU.id).reverse();
+  return `
+    <div class="page-head"><div class="page-title">My Claims</div><div class="page-sub">Submit expense claims for reimbursement</div></div>
+    <div class="form-card">
+      <div class="form-section-title">New Claim</div>
+      <div class="form-grid">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Type</div>
+          <select class="sel" id="cl-type"><option value="Travel">Travel</option><option value="Food">Food</option><option value="Purchase">Purchase</option><option value="Other">Other</option></select>
+        </div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Amount (₹)</div><input class="inp inp-sm" type="number" id="cl-amount" placeholder="0"></div>
+      </div>
+      <div class="inp-wrap" style="margin-bottom:10px"><div class="lbl">Description</div><input class="inp inp-sm" id="cl-desc" placeholder="Brief description of expense"></div>
+      <div class="inp-wrap" style="margin-bottom:10px">
+        <div class="lbl">Bill Photo</div>
+        <div class="camera-wrap" id="claim-cam-wrap" style="max-height:220px">
+          <video id="claim-video" autoplay playsinline muted style="width:100%;max-height:200px;object-fit:cover"></video>
+          <canvas id="claim-canvas"></canvas>
+          <div class="cam-overlay" id="claim-cam-overlay"><div class="capture-ring">📷</div><div>Starting camera…</div></div>
+        </div>
+        <div id="claim-preview"></div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button class="btn btn-blue btn-sm" id="claim-cap-btn" onclick="captureClaimPhoto()" style="display:none">📸 Capture Bill</button>
+          <button class="btn btn-ghost btn-sm" id="claim-retake-btn" onclick="retakeClaimPhoto()" style="display:none">↩ Retake</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="submitClaim()">Submit Claim</button>
+    </div>
+
+    <div class="section-label">My Claims History</div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${myClaims.length?myClaims.map(c=>`<div class="list-row">
+        <div class="list-info">
+          <div class="list-name">${c.type} — ₹${fmtNum(c.amount)}</div>
+          <div class="list-sub">${c.desc} · ${fmtDate(c.date)}</div>
+        </div>
+        ${c.billPhoto?`<img src="${c.billPhoto}" class="att-thumb" style="width:50px;height:38px">`:``}
+        <span class="badge b-${c.status}">${c.status}</span>
+      </div>`).join(''):'<div class="empty"><div class="empty-icon">🧾</div><div class="empty-txt">No claims yet</div></div>'}
+    </div></div>`;
+}
+
+let claimPhoto=null;
+let claimVideoStream=null;
+
+function initClaimsCamera(){
+  const video=document.getElementById('claim-video');
+  const overlay=document.getElementById('claim-cam-overlay');
+  const capBtn=document.getElementById('claim-cap-btn');
+  if(!video) return;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640}}})
+    .then(stream=>{
+      claimVideoStream=stream; video.srcObject=stream;
+      video.onloadedmetadata=()=>{
+        if(overlay) overlay.style.display='none';
+        if(capBtn) capBtn.style.display='inline-flex';
+      };
+    }).catch(()=>{if(overlay) overlay.innerHTML='<div>📷 Camera denied</div>';});
+}
+
+function captureClaimPhoto(){
+  const video=document.getElementById('claim-video');
+  const canvas=document.getElementById('claim-canvas');
+  if(!video||!canvas) return;
+  canvas.width=video.videoWidth||320; canvas.height=video.videoHeight||240;
+  canvas.getContext('2d').drawImage(video,0,0);
+  claimPhoto=canvas.toDataURL('image/jpeg',0.5);
+  document.getElementById('claim-preview').innerHTML=`<img src="${claimPhoto}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px;margin-top:6px;border:2px solid var(--green)">`;
+  document.getElementById('claim-cap-btn').style.display='none';
+  document.getElementById('claim-retake-btn').style.display='inline-flex';
+}
+function retakeClaimPhoto(){
+  claimPhoto=null;
+  document.getElementById('claim-preview').innerHTML='';
+  document.getElementById('claim-cap-btn').style.display='inline-flex';
+  document.getElementById('claim-retake-btn').style.display='none';
+}
+function submitClaim(){
+  const type=document.getElementById('cl-type').value;
+  const amount=parseFloat(document.getElementById('cl-amount').value)||0;
+  const desc=document.getElementById('cl-desc').value.trim();
+  if(!amount){toast('Enter amount');return;}
+  if(!desc){toast('Enter description');return;}
+  claims.push({id:'cl'+Date.now(),empId:CU.id,empName:CU.name,type,amount,desc,billPhoto:claimPhoto,date:todayStr(),status:'pending'});
+  saveAll(); toast('Claim submitted ✓'); showPage('claims');
+}
+
+// ═══════════════════════════════════════════════════════
+// LOANS
+// ═══════════════════════════════════════════════════════
+function pageMyLoans(){
+  const myLoans=loans.filter(l=>l.empId===CU.id).reverse();
+  const activeLoans=myLoans.filter(l=>l.status==='approved'&&l.balance>0);
+  const totalOwed=activeLoans.reduce((s,l)=>s+(l.balance||0),0);
+  return `
+    <div class="page-head"><div class="page-title">Loan Request</div><div class="page-sub">Request an interest-free loan from the company</div></div>
+
+    ${totalOwed>0?`<div style="background:var(--orange-bg);border:1px solid #fed7aa;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:13px">
+      💳 Outstanding loan balance: <strong>₹${fmtNum(totalOwed)}</strong>
+    </div>`:''}
+
+    <div class="form-card">
+      <div class="form-section-title">New Loan Request</div>
+      <div class="form-grid">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Amount (₹)</div><input class="inp inp-sm" type="number" id="ln-amount" placeholder="0"></div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Purpose</div><input class="inp inp-sm" id="ln-purpose" placeholder="Brief reason"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="submitLoan()">Submit Request</button>
+    </div>
+
+    <div class="section-label">Loan History</div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${myLoans.length?myLoans.map(l=>`<div class="list-row">
+        <div class="list-info">
+          <div class="list-name">₹${fmtNum(l.amount)} — ${l.purpose}</div>
+          <div class="list-sub">${fmtDate(l.date)} · Balance: ₹${fmtNum(l.balance||0)}</div>
+        </div>
+        <span class="badge b-${l.status}">${l.status}</span>
+      </div>`).join(''):'<div class="empty"><div class="empty-icon">💰</div><div class="empty-txt">No loan requests yet</div></div>'}
+    </div></div>`;
+}
+function submitLoan(){
+  const amount=parseFloat(document.getElementById('ln-amount').value)||0;
+  const purpose=document.getElementById('ln-purpose').value.trim();
+  if(!amount){toast('Enter loan amount');return;}
+  if(!purpose){toast('Enter purpose');return;}
+  loans.push({id:'ln'+Date.now(),empId:CU.id,empName:CU.name,amount,purpose,balance:amount,date:todayStr(),status:'pending'});
+  saveAll(); toast('Loan request submitted ✓'); showPage('loans');
+}
+
+// ═══════════════════════════════════════════════════════
+// MY TASKS
+// ═══════════════════════════════════════════════════════
+function pageMyTasks(){
+  const mine=tasks.filter(t=>t.assigneeId===CU.id);
+  const deptTasks=tasks.filter(t=>!t.assigneeId&&(CU.depts||[]).includes(t.dept));
+  const all=[...mine,...deptTasks].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  return `
+    <div class="page-head"><div class="page-title">My Tasks</div><div class="page-sub">${all.filter(t=>t.status!=='done').length} pending</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${all.length?all.map(t=>{
+        const dept=departments.find(d=>d.id===t.dept);
+        const over=t.status!=='done'&&t.dueDate&&new Date(t.dueDate)<today();
+        const st=t.status==='done'?'done':over?'overdue':'pending';
+        return `<div class="card" style="padding:12px 14px">
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+            <div style="flex:1;font-size:13px;font-weight:500">${esc(t.title)}</div>
+            <span class="badge b-${st==='done'?'approved':st==='overdue'?'rejected':'pending'}">${st}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            ${dept?`<span class="dept-chip">${dept.name}</span>`:''}
+            ${t.dueDate?`<span style="font-size:11px;color:var(--text3)">📅 ${fmtDate(t.dueDate)}</span>`:''}
+            ${!t.assigneeId?`<span style="font-size:10px;background:#f1f5f9;color:#64748b;padding:2px 7px;border-radius:4px;font-weight:700">DEPT TASK</span>`:''}
+          </div>
+          ${t.status!=='done'?`<div style="margin-top:8px;display:flex;gap:6px">
+            <button class="btn btn-success btn-xs" onclick="markTask('${t.id}','done')">✓ Done</button>
+            ${!t.assigneeId?`<button class="btn btn-blue btn-xs" onclick="claimTask('${t.id}')">✋ Claim</button>`:''}
+          </div>`:''}
+        </div>`;
+      }).join(''):'<div class="empty"><div class="empty-icon">✅</div><div class="empty-txt">No tasks assigned</div></div>'}
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// ALL TASKS (managers)
+// ═══════════════════════════════════════════════════════
+let taskFilter='all', taskEmpFilter='all', taskDeptFilter='all';
+function pageAllTasks(){
+  let all=tasks;
+  if(taskFilter==='pending') all=all.filter(t=>t.status!=='done');
+  if(taskFilter==='done') all=all.filter(t=>t.status==='done');
+  if(taskEmpFilter!=='all') all=all.filter(t=>t.assigneeId===taskEmpFilter);
+  if(taskDeptFilter!=='all') all=all.filter(t=>t.dept===taskDeptFilter);
+  const emps=employees.filter(e=>e.role!=='admin');
+  return `
+    <div class="page-head"><div class="page-title">All Tasks</div><div class="page-sub">${all.length} tasks</div></div>
+    <div class="filter-row">
+      ${['all','pending','done'].map(s=>`<div class="chip ${taskFilter===s?'on':''}" onclick="taskFilter='${s}';showPage('all_tasks')">${cap(s)}</div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <select class="sel" style="width:auto;font-size:12px;padding:6px 10px" onchange="taskEmpFilter=this.value;showPage('all_tasks')">
+        <option value="all">All Employees</option>
+        ${emps.map(e=>`<option value="${e.id}" ${taskEmpFilter===e.id?'selected':''}>${e.name}</option>`).join('')}
+      </select>
+      <select class="sel" style="width:auto;font-size:12px;padding:6px 10px" onchange="taskDeptFilter=this.value;showPage('all_tasks')">
+        <option value="all">All Departments</option>
+        ${departments.map(d=>`<option value="${d.id}" ${taskDeptFilter===d.id?'selected':''}>${d.name}</option>`).join('')}
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="addTaskModal()">＋ Add Task</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${all.length?all.map(t=>{
+        const assignee=employees.find(e=>e.id===t.assigneeId);
+        const dept=departments.find(d=>d.id===t.dept);
+        const over=t.status!=='done'&&t.dueDate&&new Date(t.dueDate)<today();
+        const st=t.status==='done'?'done':over?'overdue':'pending';
+        return `<div class="card" style="padding:12px 14px">
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+            <div style="flex:1;font-size:13px;font-weight:500">${esc(t.title)}</div>
+            <span class="badge b-${st==='done'?'approved':st==='overdue'?'rejected':'pending'}">${st}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+            ${dept?`<span class="dept-chip">${dept.name}</span>`:''}
+            ${assignee?`<span style="font-size:11px;color:var(--text3)">👤 ${assignee.name}</span>`:'<span style="font-size:10px;background:#f1f5f9;color:#64748b;padding:2px 7px;border-radius:4px;font-weight:700">DEPT</span>'}
+            ${t.dueDate?`<span style="font-size:11px;color:var(--text3)">📅 ${fmtDate(t.dueDate)}</span>`:''}
+          </div>
+          <div style="display:flex;gap:6px">
+            ${t.status!=='done'?`<button class="btn btn-success btn-xs" onclick="markTask('${t.id}','done')">✓ Done</button>`:''}
+            <button class="btn btn-danger btn-xs" onclick="delTask('${t.id}')">🗑</button>
+          </div>
+        </div>`;
+      }).join(''):'<div class="empty"><div class="empty-icon">📋</div><div class="empty-txt">No tasks</div></div>'}
+    </div>`;
+}
+
+function addTaskModal(){
+  const emps=employees.filter(e=>e.role!=='admin');
+  openModal(`<div class="modal-title">Add Task</div>
+    <div class="inp-wrap"><div class="lbl">Description</div><textarea class="inp textarea" id="t-title" placeholder="Task description…"></textarea></div>
+    <div class="form-grid">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Assign To (optional)</div>
+        <select class="sel inp-sm" id="t-assignee"><option value="">Dept task (no person)</option>${emps.map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}</select>
+      </div>
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Department</div>
+        <select class="sel inp-sm" id="t-dept"><option value="">Select</option>${departments.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}<option value="general">General</option></select>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-top:8px">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Due Date</div><input class="inp inp-sm" type="date" id="t-due"></div>
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Priority</div>
+        <select class="sel inp-sm" id="t-pri"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="submitTask()">Add Task</button>
+    </div>`);
+}
+
+function submitTask(){
+  const title=document.getElementById('t-title').value.trim();
+  const assigneeId=document.getElementById('t-assignee').value||null;
+  const dept=document.getElementById('t-dept').value;
+  const due=document.getElementById('t-due').value;
+  const priority=document.getElementById('t-pri').value;
+  if(!title){toast('Enter task description');return;}
+  if(!dept){toast('Select a department');return;}
+  tasks.push({id:'tk'+Date.now(),title,assigneeId,dept,dueDate:due,priority,status:'pending',assignerId:CU.id,createdAt:new Date().toISOString()});
+  saveAll(); closeModal(); showPage('all_tasks'); toast('Task added ✓');
+}
+function markTask(id,st){const t=tasks.find(x=>x.id===id);if(t){t.status=st;saveAll();showPage(curPage);toast(st==='done'?'Marked done ✓':'Reopened')}}
+function claimTask(id){const t=tasks.find(x=>x.id===id);if(t){t.assigneeId=CU.id;saveAll();showPage(curPage);toast('Task claimed ✓')}}
+function delTask(id){tasks=tasks.filter(t=>t.id!==id);saveAll();showPage(curPage);toast('Deleted')}
+
+// ═══════════════════════════════════════════════════════
+// ALL ATTENDANCE (managers)
+// ═══════════════════════════════════════════════════════
+function pageAllAttendance(){
+  const now=new Date();
+  const ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const recs=attendance.filter(a=>a.date.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date)||b.empId.localeCompare(a.empId));
+  return `
+    <div class="page-head"><div class="page-title">Attendance Log</div><div class="page-sub">Current month — ${recs.length} records</div></div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${recs.length?recs.map(a=>{
+        const emp=employees.find(e=>e.id===a.empId);
+        return `<div class="list-row">
+          <div class="avatar" style="font-size:11px">${emp?emp.name[0]:'?'}</div>
+          <div class="list-info">
+            <div class="list-name">${emp?emp.name:'Unknown'} · ${fmtDate(a.date)}</div>
+            <div class="list-sub">In: ${a.inTime||'—'} · Out: ${a.outTime||'—'}${a.lateBy?` · Late ${a.lateBy}m`:''}${a.overtime?` · OT ${a.overtime}m`:''}</div>
+          </div>
+          ${a.inPhoto?`<img src="${a.inPhoto}" class="att-thumb">`:``}
+          <span class="badge ${a.outTime?'b-approved':a.inTime?'b-pending':'b-absent'}">${a.outTime?'✓':a.inTime?'In only':'—'}</span>
+        </div>`;
+      }).join(''):'<div class="empty"><div class="empty-icon">🗓</div><div class="empty-txt">No attendance records this month</div></div>'}
+    </div></div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// APPROVE CLAIMS
+// ═══════════════════════════════════════════════════════
+function pageApproveClaims(){
+  const pending=claims.filter(c=>c.status==='pending');
+  const done=claims.filter(c=>c.status!=='pending').reverse().slice(0,15);
+  return `
+    <div class="page-head"><div class="page-title">Approve Claims</div><div class="page-sub">${pending.length} pending</div></div>
+    ${pending.length?pending.map(c=>`<div class="card">
+      <div class="card-header">
+        <div>
+          <div style="font-size:13px;font-weight:600">${c.empName} · ${c.type}</div>
+          <div style="font-size:11px;color:var(--text3)">${fmtDate(c.date)} · ${c.desc}</div>
+        </div>
+        <div style="font-size:18px;font-weight:700;color:var(--navy)">₹${fmtNum(c.amount)}</div>
+      </div>
+      <div class="card-body" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        ${c.billPhoto?`<img src="${c.billPhoto}" style="width:80px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">`:``}
+        <div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-success btn-sm" onclick="decideClaim('${c.id}','approved')">✓ Approve</button>
+          <button class="btn btn-danger btn-sm" onclick="decideClaim('${c.id}','rejected')">✕ Reject</button>
+        </div>
+      </div>
+    </div>`).join(''):`<div class="empty"><div class="empty-icon">✔️</div><div class="empty-txt">No pending claims</div></div>`}
+    ${done.length?`<div class="section-label">Recent Decisions</div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${done.map(c=>`<div class="list-row">
+        <div class="list-info"><div class="list-name">${c.empName} · ${c.type} · ₹${fmtNum(c.amount)}</div><div class="list-sub">${c.desc} · ${fmtDate(c.date)}</div></div>
+        <span class="badge b-${c.status}">${c.status}</span>
+      </div>`).join('')}
+    </div></div>`:''}`;
+}
+
+function decideClaim(id,decision){
+  const c=claims.find(x=>x.id===id);
+  if(c){c.status=decision;c.decidedBy=CU.id;c.decidedAt=todayStr();}
+  saveAll(); showPage('approve_claims'); toast(decision==='approved'?'Claim approved ✓':'Claim rejected');
+}
+
+// ═══════════════════════════════════════════════════════
+// APPROVE LOANS
+// ═══════════════════════════════════════════════════════
+function pageApproveLoans(){
+  const pending=loans.filter(l=>l.status==='pending');
+  const done=loans.filter(l=>l.status!=='pending').reverse().slice(0,10);
+  return `
+    <div class="page-head"><div class="page-title">Approve Loans</div><div class="page-sub">${pending.length} pending · Interest-free</div></div>
+    ${pending.length?pending.map(l=>`<div class="card">
+      <div class="card-header">
+        <div><div style="font-size:13px;font-weight:600">${l.empName}</div><div style="font-size:11px;color:var(--text3)">${l.purpose} · ${fmtDate(l.date)}</div></div>
+        <div style="font-size:20px;font-weight:700;color:var(--navy)">₹${fmtNum(l.amount)}</div>
+      </div>
+      <div class="card-body" style="display:flex;gap:6px">
+        <button class="btn btn-success btn-sm" onclick="decideLoan('${l.id}','approved')">✓ Approve</button>
+        <button class="btn btn-danger btn-sm" onclick="decideLoan('${l.id}','rejected')">✕ Reject</button>
+      </div>
+    </div>`).join(''):`<div class="empty"><div class="empty-icon">🏦</div><div class="empty-txt">No pending loan requests</div></div>`}
+    ${done.length?`<div class="section-label">Recent Decisions</div>
+    <div class="card"><div style="overflow:hidden;border-radius:var(--r)">
+      ${done.map(l=>`<div class="list-row">
+        <div class="list-info"><div class="list-name">${l.empName} · ₹${fmtNum(l.amount)}</div><div class="list-sub">${l.purpose} · Balance: ₹${fmtNum(l.balance||0)}</div></div>
+        <span class="badge b-${l.status}">${l.status}</span>
+      </div>`).join('')}
+    </div></div>`:''}`;
+}
+
+function decideLoan(id,decision){
+  const l=loans.find(x=>x.id===id);
+  if(l){l.status=decision;if(decision==='rejected')l.balance=0;}
+  saveAll(); showPage('approve_loans'); toast(decision==='approved'?'Loan approved ✓':'Loan rejected');
+}
+
+// ═══════════════════════════════════════════════════════
+// SALARY SLIPS
+// ═══════════════════════════════════════════════════════
+function pageSalary(){
+  const emps=employees.filter(e=>e.role!=='admin'||(isAdmin()&&e.id===CU.id));
+  const [fyStart,fyEnd]=getFY();
+  return `
+    <div class="page-head"><div class="page-title">Salary Slips</div><div class="page-sub">FY ${fyStart.getFullYear()}–${fyEnd.getFullYear()}</div></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="genAllSlipsModal()">🔄 Prepare This Month's Slips</button>
+    </div>
+    ${isAdmin()||hasPerm('manage_employees')?`
+    <div class="section-label">Select Employee</div>
+    <div class="form-card" style="margin-bottom:14px">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Employee</div>
+        <select class="sel" id="slip-emp-sel" onchange="showEmpSlips()">
+          <option value="">Select employee</option>
+          ${emps.map(e=>`<option value="${e.id}">${e.name} — ${e.designation||'—'}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div id="slip-area"></div>`:viewMySlips()}`;
+}
+
+function viewMySlips(){
+  const mySlips=salarySlips.filter(s=>s.empId===CU.id).sort((a,b)=>b.month.localeCompare(a.month)).slice(0,6);
+  return `<div class="section-label">My Salary Slips</div>
+    ${mySlips.length?mySlips.map(s=>slipCard(s)).join(''):'<div class="empty"><div class="empty-icon">📊</div><div class="empty-txt">No salary slips yet</div></div>'}`;
+}
+
+function showEmpSlips(){
+  const empId=document.getElementById('slip-emp-sel').value;
+  const area=document.getElementById('slip-area');
+  if(!area) return;
+  if(!empId){area.innerHTML='';return;}
+  const emp=employees.find(e=>e.id===empId);
+  const empSlips=salarySlips.filter(s=>s.empId===empId).sort((a,b)=>b.month.localeCompare(a.month)).slice(0,6);
+  const monthStr=currentMonthStr();
+  const hasThisMonth=empSlips.find(s=>s.month===monthStr);
+  area.innerHTML=`
+    ${!hasThisMonth?`<button class="btn btn-gold btn-sm" style="margin-bottom:12px" onclick="prepareSlip('${empId}')">📄 Prepare ${monthStr} Slip</button>`:''}
+    ${empSlips.length?empSlips.map(s=>slipCard(s,true)).join(''):'<div class="empty"><div class="empty-icon">📊</div><div class="empty-txt">No slips yet</div></div>'}`;
+}
+
+function slipCard(s, canAdjust=false){
+  return `<div class="card" style="margin-bottom:12px">
+    <div class="card-header">
+      <span class="card-title">${s.empName} — ${s.month}</span>
+      ${canAdjust?`<button class="btn btn-purple btn-xs" onclick="adjustSlipModal('${s.id}')">✏ Adjust</button>`:''}
+    </div>
+    <div class="card-body">
+      <div style="background:linear-gradient(135deg,var(--navy),#243d63);color:#fff;border-radius:8px;padding:14px;margin-bottom:12px">
+        <div style="font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Net Salary</div>
+        <div style="font-family:'Playfair Display',serif;font-size:28px">₹${fmtNum(s.netSalary)}</div>
+        <div style="font-size:11px;opacity:.6;margin-top:2px">${s.empName} · ${s.month}</div>
+      </div>
+      <div class="slip-section">Attendance</div>
+      <div class="slip-row"><span>Working Days</span><span>${s.workingDays}</span></div>
+      <div class="slip-row"><span>Days Present</span><span style="color:var(--green);font-weight:600">${s.daysPresent}</span></div>
+      <div class="slip-row"><span>Days Absent</span><span style="color:var(--red)">${s.daysAbsent}</span></div>
+      <div class="slip-row"><span>Paid Leaves Used (this month)</span><span>${s.leavesUsed}</span></div>
+      <div class="slip-row"><span>Paid Leaves Used (this FY)</span><span>${s.leavesUsedFY} / ${s.leavesAllowed}</span></div>
+      <div class="slip-row"><span>Late Arrivals</span><span>${s.lateDays} day(s) — ${s.lateMinutes} min total</span></div>
+      <div class="slip-row"><span>Overtime Minutes</span><span style="color:var(--green)">${s.otMinutes} min</span></div>
+      <div class="slip-section">Earnings</div>
+      <div class="slip-row"><span>Monthly CTC</span><span>₹${fmtNum(s.grossSalary)}</span></div>
+      <div class="slip-row"><span>Effective Days Pay (${s.daysPresent}+${s.leavesUsed} days)</span><span>₹${fmtNum(s.effectivePay)}</span></div>
+      <div class="slip-row"><span>Overtime (${s.otMinutes} min × ₹${s.otRate}/min)</span><span style="color:var(--green)">+ ₹${fmtNum(s.otPay)}</span></div>
+      <div class="slip-row"><span>Approved Claims</span><span style="color:var(--green)">+ ₹${fmtNum(s.claimsTotal)}</span></div>
+      <div class="slip-section">Deductions</div>
+      <div class="slip-row"><span>Loan Deduction (this month)</span><span style="color:var(--red)">− ₹${fmtNum(s.loanDeduction)}</span></div>
+      <div class="slip-row bold"><span>Net Payable</span><span>₹${fmtNum(s.netSalary)}</span></div>
+    </div>
+  </div>`;
+}
+
+function genAllSlipsModal(){
+  const emps=employees.filter(e=>e.role!=='admin');
+  openModal(`<div class="modal-title">Prepare Salary Slips</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px">This will generate slips for all employees for <strong>${currentMonthStr()}</strong>. Already generated slips will be skipped.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="genAllSlips()">Generate All</button>
+    </div>`);
+}
+
+function genAllSlips(){
+  const emps=employees.filter(e=>e.role!=='admin');
+  let count=0;
+  emps.forEach(e=>{
+    const m=currentMonthStr();
+    if(!salarySlips.find(s=>s.empId===e.id&&s.month===m)){
+      buildSlip(e,m); count++;
+    }
+  });
+  saveAll(); closeModal(); showPage('salary');
+  toast(`${count} slip(s) generated ✓`);
+}
+
+function prepareSlip(empId){
+  const emp=employees.find(e=>e.id===empId);
+  if(!emp) return;
+  const m=currentMonthStr();
+  if(salarySlips.find(s=>s.empId===empId&&s.month===m)){toast('Slip already exists');return;}
+  buildSlip(emp,m);
+  saveAll(); showEmpSlips(); toast('Salary slip prepared ✓');
+}
+
+function buildSlip(emp, monthStr){
+  const [year,month]=monthStr.split('-').map(Number);
+  const daysInMonth=new Date(year,month,0).getDate();
+  // Count Mon-Sat working days
+  let workingDays=0;
+  for(let d=1;d<=daysInMonth;d++){const dow=new Date(year,month-1,d).getDay();if(dow!==0)workingDays++;}
+
+  const monthPrefix=monthStr;
+  const attRecs=attendance.filter(a=>a.empId===emp.id&&a.date.startsWith(monthPrefix));
+  const daysPresent=attRecs.filter(a=>a.inTime&&a.outTime).length;
+  const lateDays=attRecs.filter(a=>a.lateBy>0).length;
+  const lateMinutes=attRecs.reduce((s,a)=>s+(a.lateBy||0),0);
+  const otMinutes=attRecs.reduce((s,a)=>s+(a.overtime||0),0);
+
+  // FY leave calc
+  const [fyStart,fyEnd]=getFY();
+  const fyPrefix=[];
+  let d=new Date(fyStart);
+  while(d<=fyEnd){fyPrefix.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);d.setMonth(d.getMonth()+1);}
+  const fyAtt=attendance.filter(a=>a.empId===emp.id&&fyPrefix.some(p=>a.date.startsWith(p)));
+  // Absent days in FY = working days - present days (simplified)
+  const fyPresent=fyAtt.filter(a=>a.inTime&&a.outTime).length;
+  // leaves used = working days missed but covered by paid leaves
+  const leavesAllowed=emp.paidLeaves||0;
+  // This month's absent days
+  const daysAbsent=Math.max(0, workingDays-daysPresent);
+  const leavesUsedThisMonth=Math.min(daysAbsent, Math.max(0,leavesAllowed));
+  // FY used (simple: sum from existing slips)
+  const prevSlips=salarySlips.filter(s=>s.empId===emp.id&&fyPrefix.some(p=>s.month===p));
+  const leavesUsedFY=prevSlips.reduce((s,sl)=>s+(sl.leavesUsed||0),0)+leavesUsedThisMonth;
+
+  // Pay calc
+  const gross=emp.salary||0;
+  const dailyRate=gross/(workingDays||1);
+  const payableDays=daysPresent+leavesUsedThisMonth;
+  const effectivePay=Math.round(dailyRate*payableDays);
+  const otPay=Math.round(otMinutes*(emp.otRate||0));
+
+  // Approved claims this month
+  const claimsTotal=claims.filter(c=>c.empId===emp.id&&c.status==='approved'&&c.date.startsWith(monthPrefix))
+    .reduce((s,c)=>s+c.amount,0);
+
+  // Loans
+  const empLoans=loans.filter(l=>l.empId===emp.id&&l.status==='approved'&&l.balance>0);
+  const totalBalance=empLoans.reduce((s,l)=>s+(l.balance||0),0);
+  const loanDeduction=0; // default 0; adjusted manually
+
+  const netSalary=Math.max(0,effectivePay+otPay+claimsTotal-loanDeduction);
+
+  salarySlips.push({
+    id:'sl'+Date.now()+Math.random(),
+    empId:emp.id, empName:emp.name, month:monthStr,
+    grossSalary:gross, workingDays, daysPresent, daysAbsent,
+    leavesUsed:leavesUsedThisMonth, leavesUsedFY, leavesAllowed,
+    lateDays, lateMinutes, otMinutes, otRate:emp.otRate||0,
+    effectivePay, otPay, claimsTotal,
+    loanBalance:totalBalance, loanDeduction, netSalary,
+    generatedAt:new Date().toISOString(), adjustedBy:null
+  });
+}
+
+function adjustSlipModal(id){
+  const s=salarySlips.find(x=>x.id===id);if(!s)return;
+  const empLoans=loans.filter(l=>l.empId===s.empId&&l.status==='approved'&&l.balance>0);
+  openModal(`<div class="modal-title">Adjust Slip — ${s.empName} (${s.month})</div>
+    <div style="background:var(--orange-bg);border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px">
+      Outstanding loan balance: <strong>₹${fmtNum(s.loanBalance)}</strong>
+    </div>
+    <div class="inp-wrap"><div class="lbl">Loan Deduction this month (₹)</div>
+      <input class="inp inp-sm" type="number" id="adj-loan" value="${s.loanDeduction}" max="${s.loanBalance}" placeholder="0">
+    </div>
+    <div class="inp-wrap"><div class="lbl">Additional Earning Adjustment (₹)</div>
+      <input class="inp inp-sm" type="number" id="adj-extra" value="0" placeholder="e.g. bonus">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="applyAdjustment('${id}')">Apply & Recalculate</button>
+    </div>`);
+}
+
+function applyAdjustment(id){
+  const s=salarySlips.find(x=>x.id===id);if(!s)return;
+  const loanDed=parseFloat(document.getElementById('adj-loan').value)||0;
+  const extra=parseFloat(document.getElementById('adj-extra').value)||0;
+  if(loanDed>s.loanBalance){toast('Deduction exceeds loan balance');return;}
+  s.loanDeduction=loanDed;
+  s.netSalary=Math.max(0,s.effectivePay+s.otPay+s.claimsTotal+extra-loanDed);
+  s.adjustedBy=CU.id; s.adjustedAt=todayStr();
+  // Reduce loan balance
+  loans.forEach(l=>{if(l.empId===s.empId&&l.status==='approved'&&l.balance>0){const ded=Math.min(loanDed,l.balance);l.balance=Math.max(0,l.balance-ded);}});
+  saveAll(); closeModal(); showEmpSlips(); toast('Slip adjusted ✓');
+}
+
+function autoGenerateSlips(){
+  const now=new Date();
+  if(now.getDate()===1){ // 1st of month
+    const m=currentMonthStr();
+    employees.filter(e=>e.role!=='admin').forEach(emp=>{
+      if(!salarySlips.find(s=>s.empId===emp.id&&s.month===m)){buildSlip(emp,m);}
+    });
+    saveAll();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// EMPLOYEES
+// ═══════════════════════════════════════════════════════
+const DESIG_OPTIONS=['CEO','CFO','COO','Owner','Manager','Engineer','Supervisor','Accountant','Sales Executive','Site Supervisor','Custom…'];
+
+function deptCheckboxes(sel,pfx){
+  if(!departments.length) return '<p style="font-size:12px;color:var(--text3)">Add departments first.</p>';
+  return`<div class="check-grid">${departments.map(d=>`<label class="check-item ${(sel||[]).includes(d.id)?'checked':''}">
+    <input type="checkbox" class="${pfx}-dept-cb" value="${d.id}" ${(sel||[]).includes(d.id)?'checked':''}
+      onchange="this.closest('.check-item').classList.toggle('checked',this.checked)">
+    ${esc(d.name)}</label>`).join('')}</div>`;
+}
+
+function pageEmployees(){
+  const emps=employees.filter(e=>e.role!=='admin');
+  return `
+    <div class="page-head"><div class="page-title">Employees</div><div class="page-sub">${emps.length} team members</div></div>
+    <div class="form-card">
+      <div class="form-section-title">Add Employee</div>
+      <div class="form-grid">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Full Name</div><input class="inp inp-sm" id="e-name" placeholder="Full name"></div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Username</div><input class="inp inp-sm" id="e-user" placeholder="Login username"></div>
+      </div>
+      <div class="form-grid" style="margin-top:8px">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Password</div><input class="inp inp-sm" id="e-pass" type="password" placeholder="Password"></div>
+        <div class="inp-wrap" style="margin-bottom:0">
+          <div class="lbl">Designation</div>
+          <select class="sel" id="e-desig" onchange="toggleCustomDesig()">
+            <option value="">Select</option>
+            ${DESIG_OPTIONS.map(d=>`<option value="${d}">${d}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="inp-wrap hidden" id="custom-desig-wrap" style="margin-top:8px"><div class="lbl">Custom Designation</div><input class="inp inp-sm" id="e-custom-desig" placeholder="Enter designation"></div>
+      <div class="form-grid" style="margin-top:8px">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Monthly Salary (₹)</div><input class="inp inp-sm" type="number" id="e-salary" placeholder="0"></div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Paid Leaves / Year</div><input class="inp inp-sm" type="number" id="e-leaves" placeholder="12" value="12"></div>
+      </div>
+      <div class="form-grid" style="margin-top:8px">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Work Start</div><input class="inp inp-sm" type="time" id="e-wstart" value="09:00"></div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Work End</div><input class="inp inp-sm" type="time" id="e-wend" value="18:00"></div>
+      </div>
+      <div class="form-grid" style="margin-top:8px">
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Tolerance (min)</div><input class="inp inp-sm" type="number" id="e-tol" placeholder="15" value="15"></div>
+        <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">OT Rate (₹/min)</div><input class="inp inp-sm" type="number" id="e-ot" placeholder="0" value="0"></div>
+      </div>
+      <div class="inp-wrap" style="margin-top:10px"><div class="lbl">Departments</div>${deptCheckboxes([],'new')}</div>
+      <div class="toggle-wrap" style="margin-bottom:0">
+        <label class="toggle"><input type="checkbox" id="e-dv" checked><div class="toggle-slider"></div></label>
+        <span class="toggle-label">Can see all tasks in their departments</span>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="addEmployee()">Add Employee</button>
+    </div>
+
+    <div class="card"><div class="card-header"><span class="card-title">Team (${emps.length})</span></div>
+      ${emps.length?emps.map(e=>{
+        const deptNames=(e.depts||[]).map(did=>departments.find(d=>d.id===did)?.name).filter(Boolean);
+        const pending=tasks.filter(t=>t.assigneeId===e.id&&t.status!=='done').length;
+        return `<div class="list-row">
+          <div class="avatar" style="background:${strColor(e.id)}">${e.name[0]}</div>
+          <div class="list-info">
+            <div class="list-name">${esc(e.name)} <span style="font-size:10px;color:var(--text3)">@${e.username}</span></div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:2px">
+              ${e.designation?`<span class="desig-chip">${e.designation}</span>`:''}
+              ${deptNames.map(n=>`<span class="dept-chip">${n}</span>`).join('')}
+            </div>
+            <div class="list-sub">₹${fmtNum(e.salary||0)}/mo · ${pending} pending tasks</div>
+          </div>
+          <div class="icon-btn edit" onclick="editEmpModal('${e.id}')">✏️</div>
+          <div class="icon-btn" onclick="delEmpConfirm('${e.id}')">🗑</div>
+        </div>`;
+      }).join(''):'<div class="empty"><div class="empty-icon">👤</div><div class="empty-txt">No employees yet</div></div>'}
+    </div>`;
+}
+
+function toggleCustomDesig(){
+  const v=document.getElementById('e-desig').value;
+  document.getElementById('custom-desig-wrap').classList.toggle('hidden',v!=='Custom…');
+}
+
+function addEmployee(){
+  const name=document.getElementById('e-name').value.trim();
+  const user=document.getElementById('e-user').value.trim();
+  const pass=document.getElementById('e-pass').value;
+  let desig=document.getElementById('e-desig').value;
+  if(desig==='Custom…') desig=document.getElementById('e-custom-desig').value.trim()||'';
+  const salary=parseFloat(document.getElementById('e-salary').value)||0;
+  const leaves=parseInt(document.getElementById('e-leaves').value)||12;
+  const wstart=document.getElementById('e-wstart').value||'09:00';
+  const wend=document.getElementById('e-wend').value||'18:00';
+  const tol=parseInt(document.getElementById('e-tol').value)||0;
+  const ot=parseFloat(document.getElementById('e-ot').value)||0;
+  const depts=[...document.querySelectorAll('.new-dept-cb:checked')].map(c=>c.value);
+  const dv=document.getElementById('e-dv').checked;
+  if(!name||!user||!pass){toast('Fill name, username and password');return;}
+  if(employees.find(e=>e.username===user)){toast('Username exists');return;}
+  employees.push({id:'e'+Date.now(),name,username:user,password:pass,designation:desig,salary,paidLeaves:leaves,workStart:wstart,workEnd:wend,toleranceMins:tol,otRate:ot,depts,role:'employee',deptVisible:dv});
+  saveAll(); toast(`${name} added ✓`); showPage('employees');
+}
+
+function editEmpModal(id){
+  const e=employees.find(x=>x.id===id);if(!e)return;
+  const isCustom=!DESIG_OPTIONS.slice(0,-1).includes(e.designation);
+  openModal(`<div class="modal-title">Edit — ${esc(e.name)}</div>
+    <div class="form-grid">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Full Name</div><input class="inp inp-sm" id="me-name" value="${esc(e.name)}"></div>
+      <div class="inp-wrap" style="margin-bottom:0">
+        <div class="lbl">Designation</div>
+        <select class="sel" id="me-desig" onchange="document.getElementById('me-custom-d').classList.toggle('hidden',this.value!=='Custom…')">
+          ${DESIG_OPTIONS.map(d=>`<option value="${d}" ${(isCustom?'Custom…':e.designation)===d?'selected':''}>${d}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="inp-wrap ${isCustom?'':'hidden'}" id="me-custom-d"><div class="lbl">Custom Designation</div><input class="inp inp-sm" id="me-custom-dv" value="${isCustom?esc(e.designation):''}"></div>
+    <div class="form-grid" style="margin-top:6px">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Monthly Salary (₹)</div><input class="inp inp-sm" type="number" id="me-salary" value="${e.salary||0}"></div>
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Paid Leaves/Year</div><input class="inp inp-sm" type="number" id="me-leaves" value="${e.paidLeaves||12}"></div>
+    </div>
+    <div class="form-grid" style="margin-top:6px">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Work Start</div><input class="inp inp-sm" type="time" id="me-ws" value="${e.workStart||'09:00'}"></div>
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Work End</div><input class="inp inp-sm" type="time" id="me-we" value="${e.workEnd||'18:00'}"></div>
+    </div>
+    <div class="form-grid" style="margin-top:6px">
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">Tolerance (min)</div><input class="inp inp-sm" type="number" id="me-tol" value="${e.toleranceMins||0}"></div>
+      <div class="inp-wrap" style="margin-bottom:0"><div class="lbl">OT Rate (₹/min)</div><input class="inp inp-sm" type="number" id="me-ot" value="${e.otRate||0}"></div>
+    </div>
+    <div class="inp-wrap" style="margin-top:10px"><div class="lbl">New Password (blank = keep)</div><input class="inp inp-sm" id="me-pass" type="password" placeholder="New password"></div>
+    <div class="inp-wrap"><div class="lbl">Departments</div>${deptCheckboxes(e.depts||[],'edit')}</div>
+    <div class="toggle-wrap">
+      <label class="toggle"><input type="checkbox" id="me-dv" ${e.deptVisible?'checked':''}><div class="toggle-slider"></div></label>
+      <span class="toggle-label">Can see department tasks</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="saveEmp('${id}')">Save</button>
+    </div>`);
+}
+
+function saveEmp(id){
+  const e=employees.find(x=>x.id===id);if(!e)return;
+  e.name=document.getElementById('me-name').value.trim()||e.name;
+  let desig=document.getElementById('me-desig').value;
+  if(desig==='Custom…') desig=document.getElementById('me-custom-dv').value.trim()||'';
+  e.designation=desig;
+  e.salary=parseFloat(document.getElementById('me-salary').value)||0;
+  e.paidLeaves=parseInt(document.getElementById('me-leaves').value)||12;
+  e.workStart=document.getElementById('me-ws').value||'09:00';
+  e.workEnd=document.getElementById('me-we').value||'18:00';
+  e.toleranceMins=parseInt(document.getElementById('me-tol').value)||0;
+  e.otRate=parseFloat(document.getElementById('me-ot').value)||0;
+  const np=document.getElementById('me-pass').value;if(np)e.password=np;
+  e.depts=[...document.querySelectorAll('.edit-dept-cb:checked')].map(c=>c.value);
+  e.deptVisible=document.getElementById('me-dv').checked;
+  saveAll(); closeModal(); toast('Saved ✓'); showPage('employees');
+  if(e.id===CU.id) CU=e; // update current user
+}
+
+function delEmpConfirm(id){
+  const e=employees.find(x=>x.id===id);
+  openModal(`<div class="modal-title">Remove ${esc(e?.name)}?</div>
+    <p style="font-size:13px;color:var(--text2)">Their records will remain.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger btn-sm" onclick="delEmp('${id}')">Remove</button>
+    </div>`);
+}
+function delEmp(id){employees=employees.filter(e=>e.id!==id);saveAll();closeModal();toast('Removed');showPage('employees');}
+
+// ═══════════════════════════════════════════════════════
+// DEPARTMENTS
+// ═══════════════════════════════════════════════════════
+function pageDepartments(){
+  return `
+    <div class="page-head"><div class="page-title">Departments</div><div class="page-sub">${departments.length} departments</div></div>
+    <div class="form-card">
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <div style="flex:1"><div class="lbl">Department Name</div><input class="inp inp-sm" id="d-name" placeholder="e.g. Construction" onkeydown="if(event.key==='Enter')addDept()"></div>
+        <button class="btn btn-primary btn-sm" style="height:36px" onclick="addDept()">＋ Add</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-header"><span class="card-title">Departments (${departments.length})</span></div>
+      ${departments.length?departments.map(d=>{
+        const members=employees.filter(e=>(e.depts||[]).includes(d.id)).length;
+        const taskCount=tasks.filter(t=>t.dept===d.id).length;
+        return `<div class="list-row">
+          <div class="avatar" style="background:${strColor(d.id)};border-radius:8px">${d.name[0]}</div>
+          <div class="list-info"><div class="list-name">${esc(d.name)}</div><div class="list-sub">${members} members · ${taskCount} tasks</div></div>
+          <div class="icon-btn" onclick="delDeptConfirm('${d.id}')">🗑</div>
+        </div>`;
+      }).join(''):'<div class="empty"><div class="empty-icon">🏢</div><div class="empty-txt">No departments yet</div></div>'}
+    </div>`;
+}
+function addDept(){const n=document.getElementById('d-name').value.trim();if(!n){toast('Enter name');return;}if(departments.find(d=>d.name.toLowerCase()===n.toLowerCase())){toast('Exists');return;}departments.push({id:'d'+Date.now(),name:n});saveAll();toast(`${n} added ✓`);showPage('departments');}
+function delDeptConfirm(id){const d=departments.find(x=>x.id===id);openModal(`<div class="modal-title">Delete "${esc(d?.name)}"?</div><div class="modal-actions"><button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button><button class="btn btn-danger btn-sm" onclick="delDept('${id}')">Delete</button></div>`);}
+function delDept(id){departments=departments.filter(d=>d.id!==id);tasks.forEach(t=>{if(t.dept===id)t.dept='';});employees.forEach(e=>{e.depts=(e.depts||[]).filter(x=>x!==id);});saveAll();closeModal();toast('Deleted');showPage('departments');}
+
+// ═══════════════════════════════════════════════════════
+// PERMISSIONS
+// ═══════════════════════════════════════════════════════
+function pagePermissions(){
+  const allDesigs=[...new Set([...DESIG_OPTIONS.slice(0,-1),...employees.map(e=>e.designation).filter(Boolean)])];
+  return `
+    <div class="page-head"><div class="page-title">Permissions</div><div class="page-sub">Control what each designation can access</div></div>
+    <div class="card">
+      <div class="card-body" style="overflow-x:auto">
+        <table class="perm-table">
+          <thead><tr>
+            <th>Designation</th>
+            ${PERM_KEYS.map(k=>`<th style="text-align:center;font-size:9px">${PERM_LABELS[k]}</th>`).join('')}
+          </tr></thead>
+          <tbody>
+            ${allDesigs.map(desig=>{
+              const dp=permissions[desig]||{};
+              return `<tr>
+                <td><span class="desig-chip">${desig}</span></td>
+                ${PERM_KEYS.map(k=>`<td style="text-align:center">
+                  <input type="checkbox" class="perm-check" ${dp[k]?'checked':''} onchange="togglePerm('${desig}','${k}',this.checked)">
+                </td>`).join('')}
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-top:8px">Owner and Admin always have full access. Changes take effect on next login.</p>`;
+}
+
+function togglePerm(desig,key,val){
+  if(!permissions[desig]) permissions[desig]={};
+  permissions[desig][key]=val;
+  saveAll(); toast('Permission updated ✓');
+}
+
+// ═══════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════
+function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function todayStr(){const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
+function currentMonthStr(){const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;}
+function fmtDate(s){try{return new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}catch{return s;}}
+function fmtNum(n){return Number(n||0).toLocaleString('en-IN');}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cap(s){return s?s[0].toUpperCase()+s.slice(1):'';}
+function getFY(){
+  const now=new Date();
+  const fyYear=now.getMonth()>=3?now.getFullYear():now.getFullYear()-1;
+  return [new Date(fyYear,3,1), new Date(fyYear+1,2,31)];
+}
+const COLORS=['#1b2e4b','#166534','#92400e','#6b21a8','#be123c','#0e7490','#7c3aed','#065f46','#854d0e','#1e40af'];
+function strColor(s){let h=0;for(let i=0;i<(s||'').length;i++)h=(h*31+s.charCodeAt(i))%COLORS.length;return COLORS[h];}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function openModal(html){document.getElementById('modal-box').innerHTML=html;document.getElementById('modal-bg').classList.add('open');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target===document.getElementById('modal-bg'))closeModal();});
+
+// Init claim camera after DOM ready
+const _origShow=showPage;
+window.showPage=function(p){
+  _origShow(p);
+  if(p==='claims'){setTimeout(initClaimsCamera,50);}
+};
+</script>
+</body>
+</html>

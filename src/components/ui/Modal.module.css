@@ -1,0 +1,44 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fade 0.18s ease;
+}
+.modal {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 26px 22px 20px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--sh-md);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
