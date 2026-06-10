@@ -215,6 +215,68 @@ create table if not exists "ActivityLog" (
 create index if not exists "ActivityLog_entityType_entityId_idx" on "ActivityLog"("entityType","entityId");
 create index if not exists "ActivityLog_actorId_idx" on "ActivityLog"("actorId");
 
+-- ----------------------------- Projects ------------------------------------
+do $$ begin
+  create type "ProjectStatus" as enum ('PLANNING','ACTIVE','ON_HOLD','COMPLETED','CANCELLED');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type "MilestoneStatus" as enum ('UPCOMING','IN_PROGRESS','COMPLETED');
+exception when duplicate_object then null; end $$;
+
+create table if not exists "Project" (
+  "id"           text primary key default gen_random_uuid()::text,
+  "code"         text not null unique,
+  "name"         text not null,
+  "description"  text,
+  "status"       "ProjectStatus" not null default 'PLANNING',
+  "priority"     "Priority"      not null default 'MEDIUM',
+  "startDate"    timestamptz,
+  "dueDate"      timestamptz,
+  "budget"       numeric(14,2),
+  "color"        text,
+  "departmentId" text references "Department"("id") on delete set null,
+  "leadId"       text references "Employee"("id")   on delete set null,
+  "createdAt"    timestamptz not null default now(),
+  "updatedAt"    timestamptz not null default now()
+);
+create index if not exists "Project_status_idx"       on "Project"("status");
+create index if not exists "Project_departmentId_idx" on "Project"("departmentId");
+create index if not exists "Project_leadId_idx"       on "Project"("leadId");
+
+create table if not exists "ProjectMember" (
+  "projectId"  text not null references "Project"("id")  on delete cascade,
+  "employeeId" text not null references "Employee"("id") on delete cascade,
+  "role"       text not null default 'MEMBER',
+  primary key ("projectId","employeeId")
+);
+create index if not exists "ProjectMember_employeeId_idx" on "ProjectMember"("employeeId");
+
+create table if not exists "Milestone" (
+  "id"          text primary key default gen_random_uuid()::text,
+  "projectId"   text not null references "Project"("id") on delete cascade,
+  "name"        text not null,
+  "description" text,
+  "dueDate"     timestamptz,
+  "status"      "MilestoneStatus" not null default 'UPCOMING',
+  "order"       integer not null default 0,
+  "createdAt"   timestamptz not null default now()
+);
+create index if not exists "Milestone_projectId_idx" on "Milestone"("projectId");
+
+alter table "Task" add column if not exists "projectId"   text;
+alter table "Task" add column if not exists "milestoneId" text;
+do $$ begin
+  alter table "Task" add constraint "Task_projectId_fkey"
+    foreign key ("projectId") references "Project"("id") on delete set null;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table "Task" add constraint "Task_milestoneId_fkey"
+    foreign key ("milestoneId") references "Milestone"("id") on delete set null;
+exception when duplicate_object then null; end $$;
+create index if not exists "Task_projectId_idx"   on "Task"("projectId");
+create index if not exists "Task_milestoneId_idx" on "Task"("milestoneId");
+
 -- ----------------------------- updatedAt triggers --------------------------
 create or replace function set_updated_at() returns trigger as $$
 begin
@@ -230,6 +292,9 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 do $$ begin
   create trigger task_set_updated_at     before update on "Task"     for each row execute function set_updated_at();
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create trigger project_set_updated_at  before update on "Project"  for each row execute function set_updated_at();
 exception when duplicate_object then null; end $$;
 
 -- ----------------------------------------------------------------------------

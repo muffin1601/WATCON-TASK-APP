@@ -2,6 +2,7 @@ import type { Role } from "@prisma/client";
 import {
   LayoutDashboard,
   CheckSquare,
+  FolderKanban,
   CalendarDays,
   Building2,
   Users,
@@ -20,6 +21,12 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
+  {
+    href: "/projects",
+    label: "Projects",
+    icon: FolderKanban,
+    roles: ["OWNER", "ADMIN", "DEPARTMENT_HEAD", "MANAGER"],
+  },
   { href: "/meetings", label: "Meetings", icon: CalendarDays },
   {
     href: "/departments",

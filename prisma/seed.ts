@@ -11,6 +11,7 @@ const PERMISSIONS = [
   { key: "DELETE_EMPLOYEES", label: "Delete Employees", category: "Employees" },
   { key: "CREATE_DEPARTMENTS", label: "Create Departments", category: "Departments" },
   { key: "MANAGE_MEETINGS", label: "Manage Meetings", category: "Meetings" },
+  { key: "MANAGE_PROJECTS", label: "Manage Projects", category: "Projects" },
   { key: "VIEW_REPORTS", label: "View Reports", category: "Reports" },
 ];
 
@@ -243,6 +244,68 @@ async function main() {
         },
         departments: { create: [{ departmentId: deptId("Operations")! }] },
       },
+    });
+  }
+
+  // Demo projects (idempotent guard: only seed if none exist yet)
+  const projectCount = await prisma.project.count();
+  if (projectCount === 0) {
+    const day = (n: number) => new Date(Date.now() + n * 86400000);
+
+    const birla = await prisma.project.create({
+      data: {
+        code: "PRJ-0001",
+        name: "Birla Industrial Water Treatment Plant",
+        description: "Design, procurement and commissioning of the Phase 2 treatment line.",
+        status: "ACTIVE",
+        priority: "HIGH",
+        color: "#2563eb",
+        startDate: day(-30),
+        dueDate: day(60),
+        budget: "4500000.00",
+        departmentId: deptId("Operations"),
+        leadId: eid("Deepak"),
+        members: {
+          create: [
+            { employeeId: eid("Deepak"), role: "LEAD" },
+            { employeeId: eid("Harish"), role: "MEMBER" },
+            { employeeId: eid("Mukesh Quotes"), role: "MEMBER" },
+          ],
+        },
+        milestones: {
+          create: [
+            { name: "Quotations submitted", dueDate: day(3), status: "IN_PROGRESS", order: 0 },
+            { name: "Procurement complete", dueDate: day(25), status: "UPCOMING", order: 1 },
+            { name: "Commissioning sign-off", dueDate: day(58), status: "UPCOMING", order: 2 },
+          ],
+        },
+      },
+    });
+
+    await prisma.project.create({
+      data: {
+        code: "PRJ-0002",
+        name: "FY24 HR Onboarding Revamp",
+        description: "Standardise onboarding across departments with new checklists.",
+        status: "PLANNING",
+        priority: "MEDIUM",
+        color: "#16a34a",
+        startDate: day(-5),
+        dueDate: day(45),
+        departmentId: deptId("HR"),
+        leadId: eid("Manisha"),
+        members: { create: [{ employeeId: eid("Manisha"), role: "LEAD" }] },
+      },
+    });
+
+    // Link the Birla-related sales task to the project + its first milestone.
+    const firstMilestone = await prisma.milestone.findFirst({
+      where: { projectId: birla.id },
+      orderBy: { order: "asc" },
+    });
+    await prisma.task.updateMany({
+      where: { title: { contains: "Birla" } },
+      data: { projectId: birla.id, milestoneId: firstMilestone?.id ?? null },
     });
   }
 

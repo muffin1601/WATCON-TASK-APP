@@ -1,6 +1,6 @@
 "use server";
 
-import { auth, signIn } from "@/lib/auth";
+import { auth, signIn, signOut } from "@/lib/auth";
 import { AuthError } from "next-auth";
 import {
   changePasswordSchema,
@@ -40,6 +40,16 @@ export async function loginAction(
     }
     throw error; // re-throw redirect
   }
+}
+
+/**
+ * Server-side sign-out. Runs entirely on the server, so it avoids the
+ * client `signOut()` CSRF fetch to /api/auth/csrf that can throw
+ * "ClientFetchError: Failed to fetch" behind proxies / during navigation.
+ * `signOut` throws a redirect internally, which Next handles.
+ */
+export async function logoutAction(): Promise<void> {
+  await signOut({ redirectTo: "/login" });
 }
 
 export async function forgotPasswordAction(

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { signOut } from "next-auth/react";
+import { logoutAction } from "@/features/auth/actions";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
@@ -43,13 +43,11 @@ export function Topbar({ name, email }: { name: string; email: string }) {
             <Button variant="ghost" size="sm" onClick={() => setConfirm(false)}>
               Cancel
             </Button>
-            <Button
-              variant="danger"
-              size="sm"
-              onClick={() => signOut({ callbackUrl: "/login" })}
-            >
-              Sign out
-            </Button>
+            <form action={logoutAction}>
+              <Button type="submit" variant="danger" size="sm">
+                Sign out
+              </Button>
+            </form>
           </>
         }
       >

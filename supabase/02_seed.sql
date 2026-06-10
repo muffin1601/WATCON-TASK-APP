@@ -20,6 +20,7 @@ insert into "Permission"("key","label","category") values
   ('DELETE_EMPLOYEES','Delete Employees','Employees'),
   ('CREATE_DEPARTMENTS','Create Departments','Departments'),
   ('MANAGE_MEETINGS','Manage Meetings','Meetings'),
+  ('MANAGE_PROJECTS','Manage Projects','Projects'),
   ('VIEW_REPORTS','View Reports','Reports')
 on conflict ("key") do nothing;
 

@@ -8,6 +8,13 @@ Best if you want to manage the schema directly in Supabase.
 1. Create a Supabase project → open **SQL Editor**.
 2. Run [`01_schema.sql`](./01_schema.sql) (enums, tables, indexes, triggers).
 3. Run [`02_seed.sql`](./02_seed.sql) (demo team, tasks, meeting).
+
+   **Upgrading a database that already existed** before the Projects module:
+   do **not** re-run `01`/`02`. Run only
+   [`03_add_projects.sql`](./03_add_projects.sql) — additive and idempotent. It
+   adds the `Project` / `ProjectMember` / `Milestone` tables, the nullable
+   `Task.projectId` / `Task.milestoneId` columns, and the `MANAGE_PROJECTS`
+   permission. No existing data is altered.
 4. Copy the **connection string** (Project → Settings → Database). Use the
    **Session/Transaction pooler** URI for serverless. Put it in `.env`:
    ```
